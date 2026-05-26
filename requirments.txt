@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+matplotlib
+pysptools
+scikit-learn
+scikit-image
+spectral
+cupy-cuda13x
+
