@@ -7,14 +7,13 @@ from enum import Enum, IntEnum
 from pathlib import Path
 from typing import Iterable, Iterator
 import numpy as np
-from pysptools.noise import Whiten
 import matplotlib.pyplot as plt
 
 import hsi
 import os
 
 BANDS_START = 2
-BANDS_END = 213 +  1
+BANDS_END = 213 
 BANDS = BANDS_END - BANDS_START
 
 
@@ -24,7 +23,7 @@ DATA_N = [
     "N2_down_2026-04-10_15-46-26",
     "N2_up_2026-04-10_15-47-41",
 
-    "small_N1_down_2026-04-10_16-11-28",
+    # "small_N1_down_2026-04-10_16-11-28",
     "small_N1_up_2026-04-10_16-12-39",
     "small_N3_down_2026-04-10_16-28-11",
     "small_N3_up_2026-04-10_16-27-06",
@@ -39,7 +38,7 @@ DATA_P = [
 
 DATA_W = [
     "small_WA1_down_2026-04-10_16-37-22",
-    "small_WA1_half_2026-04-10_16-38-35",
+    # "small_WA1_half_2026-04-10_16-38-35",
     "small_WA1_up_2026-04-10_16-36-02",
     "small_WB1_down_2026-04-10_16-23-40",
     "small_WB1_up_2026-04-10_16-24-58",
@@ -142,13 +141,10 @@ class DataLoader:
         cube = hsi.roi_from_hcube(cube, roi)
         return cube
 
-
     def get_rgb_img(self, name):
         path = DATASET_PATH / name / f"{name}.png"
         img = plt.imread(path)
         return img
-
-
 
     def get_label(self, name: str) -> Label:
         return self._label_lookup[name]
