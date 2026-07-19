@@ -1,26 +1,26 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from typing import Iterator
-import numpy as np
-import matplotlib.pyplot as plt
 from pathlib import Path
-from enum import IntEnum, StrEnum
+from enum import StrEnum
+from typing import Iterator
 
+import numpy as np
+import pandas as pd
 from scipy.signal import savgol_filter
 
-import hsi
-import os
-import pandas as pd
+from src import config
 
-BANDS_START = 2
-BANDS_END = 213 +  1
-BANDS = BANDS_END - BANDS_START
+_paths = config.load_paths()
+_spectral = config.load_spectral_ranges()
 
+BANDS_START = _spectral["band_start"]
+BANDS_END = _spectral["band_end"] + 1
+BANDS = BANDS_END - BANDS_START - 1
 
-DATASET_PATH = Path("/home/bartek/python/ref_spectra/")
+DATASET_PATH = Path(_paths["ref_spectra_root"])
+CSV_FILE = _paths["img_ref_csv"]
 
-CSV_FILE = "img_ref_spectra.csv"
 
 class RefType(StrEnum):
     Quartz = "quartz"
@@ -36,8 +36,8 @@ class RefSample:
 
     def savgol(self, window_length, polyorder, deriv):
         return replace(
-                self, 
-                y=savgol_filter(self.y, 
+                self,
+                y=savgol_filter(self.y,
                                 window_length=window_length,
                                 polyorder=polyorder,
                                 deriv=deriv
@@ -47,6 +47,7 @@ class RefSample:
 
 class DataLoader:
     def __init__(self, transform=None, dataset_path=DATASET_PATH):
+        print("Img ref: ", BANDS)
         self.dataset_path = Path(dataset_path)
 
         self.df = pd.read_csv(dataset_path / CSV_FILE, header=None)
@@ -70,7 +71,7 @@ class DataLoader:
             data = self.transform(data)
 
         sample = RefSample(
-                name=type.value, 
+                name=type.value,
                 x=self.wavelengths,
                 y=data,
                 )
@@ -78,7 +79,7 @@ class DataLoader:
         return sample
 
     def iter_samples(self) -> Iterator[RefSample]:
-        for name in self.idx_table.keys(): 
+        for name in self.idx_table.keys():
             yield self.get_ref(name)
 
 

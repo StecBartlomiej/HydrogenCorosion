@@ -1,0 +1,55 @@
+# Absolute paths to data that lives outside the repo (gitignored elsewhere).
+# Single-machine thesis project, so absolute paths are fine for now.
+dataset_root: /home/bartek/python/hydrogen_dataset
+ref_spectra_root: /home/bartek/python/ref_spectra
+
+# Dark reference has an irregular capture filename (DARKREF_ prefix), so it's
+# stored as a full relative path rather than a bare sample name.
+dark_ref: black_2026-04-10_15-32-09/capture/DARKREF_black_2026-04-10_15-32-09.hdr
+
+# White references follow the normal <name>/capture/<name>.hdr sample layout.
+# Two exist because the small-cube captures used a different white patch crop.
+white_ref: white_2026-04-10_15-34-48
+small_white_ref: white_2_2026-04-10_15-55-54
+
+# Pixel row range (into the white reference cube) averaged to build the white
+# reference spectrum. Sensor/geometry-specific, from the original capture setup.
+white_row_crop: [300, 400]
+small_white_row_crop: [340, 440]
+
+# Legacy precomputed mean reference-spectra CSV (see src/io/reference_csv.py).
+img_ref_csv: img_ref_spectra.csv
+
+outputs_root: outputs
+
+# Sample manifest, grouped by condition label:
+#   N = normal / uncorroded (control)
+#   P = burned in methane
+#   W = hydrogen-corroded
+samples:
+  N:
+    - N2_down_2026-04-10_15-46-26
+    - N2_up_2026-04-10_15-47-41
+    # - small_N1_down_2026-04-10_16-11-28  # excluded (was commented out upstream)
+    - small_N1_up_2026-04-10_16-12-39
+    - small_N3_down_2026-04-10_16-28-11
+    - small_N3_up_2026-04-10_16-27-06
+  P:
+    - small_P4_down_2026-04-10_16-16-07
+    - small_P4_up_2026-04-10_16-14-39
+    - small_P5_down_2026-04-10_16-30-51
+    - small_P5_up_2026-04-10_16-29-29
+  W:
+    - small_WA1_down_2026-04-10_16-37-22
+    # - small_WA1_half_2026-04-10_16-38-35  # excluded (was commented out upstream)
+    - small_WA1_up_2026-04-10_16-36-02
+    - small_WB1_down_2026-04-10_16-23-40
+    - small_WB1_up_2026-04-10_16-24-58
+    - small_WC1_down_2026-04-10_16-08-50
+    - small_WC1_up_2026-04-10_16-07-35
+    - small_WD1_down_2026-04-10_16-33-38
+    - small_WD1_up_2026-04-10_16-32-18
+    - WA1_down_2026-04-10_15-43-26
+    - WA1_up_2026-04-10_15-42-14
+    - WB1_down_2026-04-10_15-50-45
+    - WB1_up_2026-04-10_15-49-31

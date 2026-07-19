@@ -1,0 +1,8 @@
+# Band index range (into the raw ENVI cube's band axis) retained after
+# dropping the noisy edge channels of the 900-1700nm SWIR sensor.
+# end is exclusive, matching the original array-slice convention -> 211 bands.
+band_start: 2
+band_end: 213
+
+# nm range used for all spectral plot x-axes across the pipeline.
+wavelength_display_range: [900, 1700]

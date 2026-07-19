@@ -1,0 +1,29 @@
+# Algorithm parameters that were previously hand-edited per experiment run
+# (and tracked only by renaming the output folder, e.g. "vca_23E_5MNF").
+# Shared across extractors (VCA, NFINDR, ...), not a VCA-only concept.
+
+n_endmembers:
+  # endmembers to extract. P samples historically used 2 (fewer expected
+  # phases in methane-burned samples); everything else used 3.
+  default: 3
+  by_label:
+    P: 2
+
+mnf:
+  # number of components retained by the "mnf" reducer before endmember
+  # search. Varied 5/6 across historical experiment runs; 5 is the most
+  # recent default. Also used as the target dimensionality for "pca"/"svd"
+  # reducers when swapping preprocessing methods.
+  n_components: 5
+
+vca:
+  # 0 = auto-estimate SNR (vca() default). vca_big experiments tried 0.1.
+  snr_input: 0
+
+nfindr:
+  maxit: null  # null = pysptools default (3 * n_endmembers)
+
+savgol:
+  window_length: 21
+  polyorder: 2
+  deriv: 1

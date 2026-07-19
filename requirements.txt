@@ -8,3 +8,4 @@ scikit-image
 spectral
 cupy-cuda13x
 cvxopt
+PyYAML
