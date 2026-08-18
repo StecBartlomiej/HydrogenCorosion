@@ -13,6 +13,25 @@ def l2_distance(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.linalg.norm(a - b))
 
 
+def sam_map(cube: np.ndarray, ref: np.ndarray) -> np.ndarray:
+    """Per-pixel Spectral Angle Mapper distance to `ref`, in degrees.
+    cube: (H,W,B), ref: (B,). Returns (H,W)."""
+    h, w, b = cube.shape
+    flat = cube.reshape(-1, b)
+    dot = flat @ ref
+    norms = np.linalg.norm(flat, axis=1) * np.linalg.norm(ref)
+    cos_angle = np.clip(dot / np.where(norms == 0, 1, norms), -1.0, 1.0)
+    return np.degrees(np.arccos(cos_angle)).reshape(h, w)
+
+
+def l2_map(cube: np.ndarray, ref: np.ndarray) -> np.ndarray:
+    """Per-pixel Euclidean distance to `ref`. cube: (H,W,B), ref: (B,).
+    Returns (H,W)."""
+    h, w, b = cube.shape
+    flat = cube.reshape(-1, b)
+    return np.linalg.norm(flat - ref, axis=1).reshape(h, w)
+
+
 def sad_report(E: np.ndarray, ref_dataset) -> str:
     """E: (n_bands, n_endmembers). One line per (endmember, reference) pair."""
     lines = []

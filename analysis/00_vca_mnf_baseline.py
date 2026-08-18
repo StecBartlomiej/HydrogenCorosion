@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import os
 
 from src import config
+from src.common.hcube import HCube
 from src.io import dataset as ds
 from src.io.reference_csv import DataLoader as ImgRefDataset
 from src.pipeline import run_steps
@@ -19,17 +20,17 @@ import src.steps as steps
 
 STEPS = [
     steps.step_false_color,
+    #steps.step_continuum_removal,
     steps.step_reduce_mnf,
-    steps.step_plot_mnf_components,
+    #steps.step_plot_mnf_components,
     steps.step_extract_vca,
-    steps.step_plot_search_space_2d,
+    #steps.step_plot_search_space_2d,
     steps.step_endmembers,
-    steps.step_plot_spectra,
-    steps.step_write_distance_reports,
+    steps.step_plot_endmembers,
     steps.step_fcls,
     steps.step_plot_fcls,
     steps.step_write_mean_abundance,
-    steps.step_plot_pca_2d,
+    #steps.step_plot_pca_2d,
 ]
 
 
@@ -40,7 +41,7 @@ if __name__ == '__main__':
     _processing = config.load_processing()
     _spectral = config.load_spectral_ranges()
 
-    main_folder = os.path.join(_paths["outputs_root"], "figures", "00_vca_mnf_baseline") + "/"
+    main_folder = os.path.join(_paths["outputs_root"], "figures", "00_vca_mnf_baseline_multiple") + "/"
     os.makedirs(main_folder, exist_ok=True)
 
     data_loader = ds.DataLoader()
@@ -49,23 +50,24 @@ if __name__ == '__main__':
         if label != ds.Label.W:
             continue
 
-        save_path = main_folder + name + "/"
-        os.makedirs(save_path, exist_ok=True)
-        print(name)
+        n_endmembers = [3, 4, 5, 6, 7, 8]
 
-        ctx = {
-            "name": name,
-            "label": label,
-            "cube": data_loader.load_cube(name),
-            "wavelengths": data_loader.get_wavelengths(name),
-            "save_path": save_path,
-            "img_ref_dataset": img_ref_dataset,
-            "xlim": _spectral["wavelength_display_range"],
-            "n_components": _processing["mnf"]["n_components"],
-            "n_endmembers": _processing["n_endmembers"]["by_label"].get(
-                label.name, _processing["n_endmembers"]["default"]
-            ),
-            "vca_snr_input": _processing["vca"]["snr_input"],
-        }
+        for n_end in n_endmembers:
+            save_path = main_folder + name + "/" + f"{n_end}/"
+            os.makedirs(save_path, exist_ok=True)
+            print(name)
 
-        run_steps(ctx, STEPS)
+            ctx = {
+                "name": name,
+                "label": label,
+                "cube": HCube.from_hwb(data_loader.load_cube(name)),
+                "wavelengths": data_loader.get_wavelengths(name),
+                "save_path": save_path,
+                "img_ref_dataset": img_ref_dataset,
+                "xlim": _spectral["wavelength_display_range"],
+                "n_components": 15,
+                "n_endmembers":  n_end,
+                "vca_snr_input": _processing["vca"]["snr_input"],
+            }
+
+            run_steps(ctx, STEPS)

@@ -107,7 +107,16 @@ class DataLoader:
 
         roi = envi.load_roi(self.roi_path(name))
         cube = envi.roi_from_hcube(cube, roi)
-        return cube
+        return cube # [Heigth, Width, Band]
+
+    def load_full_cube(self, name: str):
+        cube = envi.load_hcube(str(self.sample_path(name)))
+        cube = cube[:, :, BANDS_START:BANDS_END]
+
+        curr_white = self.white_small if self.is_small(name) else self.white
+
+        cube = calibrate(cube, self.dark, curr_white)
+        return cube # [Heigth, Width, Band]
 
     def get_rgb_img(self, name):
         path = DATASET_PATH / name / f"{name}.png"

@@ -9,3 +9,4 @@ spectral
 cupy-cuda13x
 cvxopt
 PyYAML
+opencv-python

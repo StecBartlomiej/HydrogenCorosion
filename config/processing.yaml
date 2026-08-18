@@ -5,16 +5,16 @@
 n_endmembers:
   # endmembers to extract. P samples historically used 2 (fewer expected
   # phases in methane-burned samples); everything else used 3.
-  default: 3
-  by_label:
-    P: 2
+  default: 7
+  # by_label:
+  #   P: 2
 
 mnf:
   # number of components retained by the "mnf" reducer before endmember
   # search. Varied 5/6 across historical experiment runs; 5 is the most
   # recent default. Also used as the target dimensionality for "pca"/"svd"
   # reducers when swapping preprocessing methods.
-  n_components: 5
+  n_components: 10
 
 vca:
   # 0 = auto-estimate SNR (vca() default). vca_big experiments tried 0.1.
@@ -27,3 +27,8 @@ savgol:
   window_length: 21
   polyorder: 2
   deriv: 1
+
+snr:
+  # per-band SNR (20*log10(mean/std) over a manually-selected homogeneous
+  # ROI) below this is flagged as a bad band by analysis/00_snr_check.py.
+  threshold_db: 20

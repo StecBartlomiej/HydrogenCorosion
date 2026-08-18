@@ -20,6 +20,14 @@ small_white_row_crop: [340, 440]
 # Legacy precomputed mean reference-spectra CSV (see src/io/reference_csv.py).
 img_ref_csv: img_ref_spectra.csv
 
+# Dark/white references for the ref_spectra_root mineral captures (see
+# src/io/ref_dataset.py). Separate capture session from the main dataset's
+# dark_ref/white_ref above. No row-crop key here - the white panel fills the
+# whole frame (confirmed by visual inspection), unlike the main dataset's
+# white_ref which needs white_row_crop.
+ref_spectra_dark_ref: dark_2026-05-07_11-37-46/capture/DARKREF_dark_2026-05-07_11-37-46.hdr
+ref_spectra_white_ref: white_2026-05-07_11-38-28
+
 outputs_root: outputs
 
 # Sample manifest, grouped by condition label:
@@ -30,7 +38,7 @@ samples:
   N:
     - N2_down_2026-04-10_15-46-26
     - N2_up_2026-04-10_15-47-41
-    # - small_N1_down_2026-04-10_16-11-28  # excluded (was commented out upstream)
+    - small_N1_down_2026-04-10_16-11-28  # excluded (was commented out upstream)
     - small_N1_up_2026-04-10_16-12-39
     - small_N3_down_2026-04-10_16-28-11
     - small_N3_up_2026-04-10_16-27-06
